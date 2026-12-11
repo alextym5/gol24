@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gol24 - Portal piłkarski</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #e50914;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 45px;
+    font-weight: 900;
+}
+
+header p {
+    margin-top: 5px;
+}
+
+nav {
+    background: #202020;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff3333;
+}
+
+.banner {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #390000, #151515);
+}
+
+.banner h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: #ccc;
+}
+
+section {
+    padding: 35px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    border-left: 5px solid red;
+    padding-left: 12px;
+}
+
+.news {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #222;
+    border-radius: 10px;
+    padding: 20px;
+    border-bottom: 3px solid red;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #bbb;
+    line-height: 1.5;
+}
+
+.league-card {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.league-card:hover {
+    background: #303030;
+    transform: translateY(-4px);
+}
+
+.result {
+    background: #222;
+    padding: 20px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.tag {
+    color: #ff3333;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #bd2634;
+}
+
+footer {
+    background: #222;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+#league-page {
+    display: none;
+    min-height: 100vh;
+}
+
+.league-header {
+    background: #e50914;
+    padding: 25px;
+    text-align: center;
+}
+
+.back-button {
+    margin: 25px 35px;
+}
+
+.league-content {
+    padding: 35px;
+}
+
+.empty-news {
+    background: #222;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid red;
+    color: #ccc;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="main-page">
+
+<header>
+    <h1>⚽ GOL24</h1>
+    <p>Wszystko o świecie piłki nożnej!</p>
+</header>
+
+<nav>
+    <a href="#news">Aktualności</a>
+    <a href="#wyniki">Wyniki</a>
+    <a href="#transfery">Transfery</a>
+    <a href="#ligi">Ligi</a>
+</nav>
+
+<div class="banner">
+    <h2>WITAJ NA GOL24!</h2>
+    <p>Piłkarski świat w jednym miejscu.</p>
+</div>
+
+<section id="news">
+    <h2>📰 Aktualności</h2>
+
+    <div class="news">
+        <div class="card">
+            <span class="tag">PIŁKA NOŻNA</span>
+            <h3>Wielkie emocje!</h3>
+            <p>Śledź najważniejsze wydarzenia ze świata futbolu.</p>
+        </div>
+
+        <div class="card">
+            <span class="tag">LIGA MISTRZÓW</span>
+            <h3>Europejskie rozgrywki</h3>
+            <p>Najlepsze drużyny walczą o europejskie trofeum.</p>
+        </div>
+
+        <div class="card">
+            <span class="tag">POLSKA</span>
+            <h3>Ekstraklasa</h3>
+            <p>Wszystko o polskich klubach i zawodnikach.</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="transfery">
+    <h2>🔥 Transfery i plotki – Zima 2027</h2>
+
+    <div class="news">
+        <div class="card">
+            <span class="tag">PLOTKA</span>
+            <h3>Richarlison → Trabzonspor?</h3>
+            <p>Media łączą brazylijskiego napastnika z tureckim klubem.</p>
+            <h2 style="color:#ff3333;">40%</h2>
+            <p>Przykładowy szacunek redakcyjny.</p>
+        </div>
+
+        <div class="card">
+            <span class="tag">PLOTKA</span>
+            <h3>Nico Williams → PSG?</h3>
+            <p>Hiszpański skrzydłowy jest łączony z zainteresowaniem francuskiego klubu.</p>
+            <h2 style="color:#ff3333;">20%</h2>
+            <p>Przykładowy szacunek redakcyjny.</p>
+        </div>
+
+        <div class="card">
+            <span class="tag">PLOTKA</span>
+            <h3>Romelu Lukaku – możliwa zmiana klubu?</h3>
+            <p>W mediach pojawiają się spekulacje dotyczące przyszłości napastnika.</p>
+            <h2 style="color:#ff3333;">35%</h2>
+            <p>Przykładowy szacunek redakcyjny.</p>
+        </div>
+    </div>
+
+    <p style="color:#aaa; margin-top:20px;">
+        Procenty są przykładowymi szacunkami, a plotki wymagają weryfikacji.
+    </p>
+</section>
+
+<section id="ligi">
+    <h2>🌍 Najważniejsze ligi</h2>
+
+    <div class="news">
+        <div class="card league-card" onclick="openLeague('Premier League')">
+            <h3>🇬🇧 Premier League</h3>
+        </div>
+
+        <div class="card league-card" onclick="openLeague('La Liga')">
+            <h3>🇪🇸 La Liga</h3>
+        </div>
+
+        <div class="card league-card" onclick="openLeague('Bundesliga')">
+            <h3>🇩🇪 Bundesliga</h3>
+        </div>
+
+        <div class="card league-card" onclick="openLeague('Serie A')">
+            <h3>🇮🇹 Serie A</h3>
+        </div>
+
+        <div class="card league-card" onclick="openLeague('Ekstraklasa')">
+            <h3>🇵🇱 Ekstraklasa</h3>
+        </div>
+
+        <div class="card league-card" onclick="openLeague('Liga Mistrzów')">
+            <h3>🏆 Liga Mistrzów</h3>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>O Gol24</h2>
+    <p style="color:#bbb; line-height:1.6;">
+        Gol24 to portal stworzony dla fanów piłki nożnej.
+        Znajdziesz tutaj informacje ze świata futbolu,
+        wyniki meczów, transfery, tabele ligowe oraz ciekawostki
+        o klubach i piłkarzach.
+    </p>
+</section>
+
+<footer>
+    <h3>⚽ GOL24</h3>
+    <p>Twój portal piłkarski | 2026</p>
+</footer>
+
+</div>
+
+<!-- OSOBNA STRONA WYBRANEJ LIGI -->
+
+<div id="league-page">
+
+    <div class="league-header">
+        <h1>⚽ GOL24</h1>
+        <p>Wiadomości ligowe</p>
+    </div>
+
+    <button class="back-button" onclick="closeLeague()">
+        ← Powrót do strony głównej
+    </button>
+
+    <div class="league-content">
+        <h2 id="league-title"></h2>
+
+        <div id="league-news"></div>
+    </div>
+
+</div>
+
+<script>
+function openLeague(name) {
+    document.getElementById("main-page").style.display = "none";
+    document.getElementById("league-page").style.display = "block";
+
+    document.getElementById("league-title").textContent =
+        "📰 Wiadomości – " + name;
+
+    document.getElementById("league-news").innerHTML = `
+        <div class="empty-news">
+            <h3>Wiadomości: ${name}</h3>
+            <p>
+                Tutaj będą wyświetlane wiadomości dotyczące wyłącznie
+                rozgrywek ${name}.
+            </p>
+            <p style="margin-top:12px;">
+                Nie dodano jeszcze żadnych wiadomości.
+            </p>
+        </div>
+    `;
+
+    window.scrollTo(0, 0);
+}
+
+function closeLeague() {
+    document.getElementById("league-page").style.display = "none";
+    document.getElementById("main-page").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
+.league-section {
+    margin: 30px 0;
+}
+
+.league-section h2 {
+    margin-bottom: 18px;
+}
+
+.league-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.league-info-card {
+    background: #222;
+    padding: 18px;
+    border-radius: 9px;
+    border-left: 4px solid #e50914;
+    line-height: 1.6;
+}
+
+.league-info-card p {
+    color: #bbb;
+    margin-top: 8px;
+}
+
+.league-table-wrap {
+    overflow-x: auto;
+    background: #202020;
+    border-radius: 9px;
+}
+
+.league-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.league-table th {
+    background: #e50914;
+    padding: 12px 9px;
+    text-align: center;
+}
+
+.league-table td {
+    padding: 11px 9px;
+    text-align: center;
+    border-bottom: 1px solid #383838;
+}
+
+.league-table td:nth-child(2) {
+    text-align: left;
+    font-weight: bold;
+}
+
+.league-table tr:hover {
+    background: #303030;
+}
+
+.league-table tr:first-child td {
+    color: #ff7777;
+}
+
+.league-date {
+    color: #aaa;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.league-highlight {
+    background: #292929;
+    padding: 20px;
+    border-radius: 9px;
+    border-left: 4px solid red;
+    line-height: 1.7;
+}
+
+.scorer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.scorer {
+    background: #222;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.scorer strong {
+    color: #ff3333;
+}
+
+
+2. Zastąp cały obecny kod JavaScript
+Znajdź na samym dole pliku fragment zaczynający się od <script> i kończący na </script>. Usuń go i wklej ten:
+
+<script>
+const leagueData = {
+"Premier League": {
+flag: "🇬🇧",
+country: "Anglia",
+season: "2026/2027",
+clubs: "20 drużyn",
+matches: "38 meczów na klub",
+format: "Każdy zespół gra z pozostałymi drużynami dwa razy: u siebie i na wyjeździe. Zwycięzca zdobywa mistrzostwo Anglii. Trzy ostatnie zespoły spadają do niższej ligi.",
+description: "Premier League to najwyższa klasa rozgrywkowa w Anglii. Jest znana z wysokiego tempa, dużej intensywności i wyrównanej rywalizacji.",
+clubsList: "Arsenal, Manchester City, Liverpool, Chelsea, Manchester United, Tottenham, Newcastle United, Aston Villa, Brighton, Everton, Brentford, Bournemouth, Leeds United, Sunderland, Fulham, Crystal Palace, Nottingham Forest, West Ham, Burnley i pozostałe zespoły sezonu.",
+table: [
+["Arsenal",14,9,4,1,31],
+["Manchester City",14,8,3,3,27],
+["Liverpool",14,7,4,3,25],
+["Brighton",14,7,3,4,24],
+["Leeds United",14,6,5,3,23],
+["Brentford",14,5,7,2,22],
+["Chelsea",14,7,1,6,22],
+["Bournemouth",14,6,4,4,22],
+["Hull City",14,5,6,3,21],
+["Tottenham",14,5,5,4,20],
+["Aston Villa",14,4,7,3,19],
+["Newcastle",14,5,4,5,19],
+["Everton",14,4,6,4,18],
+["Coventry City",14,5,0,9,15],
+["Nottingham Forest",14,3,5,6,14],
+["Fulham",14,2,7,5,13],
+["Ipswich Town",14,3,3,8,12],
+["Sunderland",14,3,3,8,12],
+["Manchester United",14,2,5,7,11],
+["Crystal Palace",14,2,2,10,8]
+],
+scorers: [
+["Erling Haaland","Manchester City",12],
+["Dominic Calvert-Lewin","Leeds United",8],
+["Thierno Barry","Everton",7],
+["Alexander Isak","Liverpool",7],
+["Evanilson","Bournemouth",6]
+],
+facts: [
+"Arsenal prowadzi w tabeli z dorobkiem 31 punktów.",
+"Manchester City zajmuje drugie miejsce.",
+"Erling Haaland jest liderem klasyfikacji strzelców z 12 golami."
+]
+},
+
+"La Liga": {
+flag: "🇪🇸",
+country: "Hiszpania",
+season: "2026/2027",
+clubs: "20 drużyn",
+matches: "38 meczów na klub",
+format: "Każdy klub rozgrywa dwa spotkania z każdym przeciwnikiem. Trzy ostatnie drużyny spadają do Segunda División.",
+description: "La Liga to najwyższa liga piłkarska w Hiszpanii. Występują w niej znane kluby, takie jak Barcelona, Real Madryt i Atlético Madryt.",
+clubsList: "FC Barcelona, Real Madryt, Atlético Madryt, Sevilla, Athletic Bilbao, Real Sociedad, Valencia, Villarreal, Real Betis, Espanyol i pozostałe drużyny sezonu.",
+table: [
+["Barcelona",16,15,0,1,45],
+["Real Madrid",16,12,1,3,37],
+["Atlético Madryt",16,11,1,4,34],
+["Real Betis",15,9,3,3,30],
+["Sevilla",15,7,4,4,25],
+["Athletic Bilbao",15,6,5,4,23],
+["Real Sociedad",16,7,1,8,22],
+["Villarreal",15,6,3,6,21],
+["Alavés",15,5,5,5,20],
+["Racing Santander",15,6,2,7,20],
+["Osasuna",15,5,4,6,19],
+["Deportivo La Coruña",15,4,6,5,18],
+["Rayo Vallecano",15,5,3,7,18],
+["Espanyol",15,4,5,6,17],
+["Valencia",15,4,4,7,16],
+["Celta Vigo",15,2,7,6,13],
+["Getafe",15,3,4,8,13],
+["Levante",15,2,6,7,12],
+["Elche",15,2,5,8,11],
+["Málaga",15,0,5,10,5]
+],
+scorers: [
+["Raphinha","Barcelona",21],
+["Kylian Mbappé","Real Madrid",14],
+["Lamine Yamal","Barcelona",12],
+["Yassir Zabiri","Racing Santander",12],
+["Ante Budimir","Osasuna",10]
+],
+facts: [
+"Barcelona prowadzi w tabeli z 45 punktami.",
+"Real Madryt zajmuje drugie miejsce.",
+"Raphinha prowadzi w klasyfikacji strzelców z 21 golami."
+]
+},
+
+"Bundesliga": {
+flag: "🇩🇪",
+country: "Niemcy",
+season: "2026/2027",
+clubs: "18 drużyn",
+matches: "34 mecze na klub",
+format: "Każda drużyna gra z pozostałymi dwa razy. Mistrzem zostaje zespół z największą liczbą punktów. Ostatnie miejsce oznacza spadek, a przedostatnie baraże.",
+description: "Bundesliga jest najwyższą ligą piłkarską w Niemczech. Słynie z głośnych kibiców, dużej frekwencji i ofensywnego futbolu.",
+clubsList: "Bayern Monachium, Borussia Dortmund, Bayer Leverkusen, RB Leipzig, VfB Stuttgart, Eintracht Frankfurt, Freiburg, Werder Brema i pozostałe zespoły sezonu.",
+table: [
+["Borussia Dortmund",12,8,3,1,27],
+["Bayern Monachium",12,7,5,0,26],
+["Bayer Leverkusen",12,8,1,3,25],
+["Freiburg",12,7,3,2,24],
+["RB Leipzig",12,7,1,4,22],
+["Werder Brema",12,5,4,3,19],
+["Eintracht Frankfurt",12,5,4,3,19],
+["Augsburg",12,5,3,4,18],
+["Mainz 05",12,5,1,6,16],
+["Elversberg",12,5,1,6,16],
+["Hamburger SV",12,5,1,6,16],
+["VfB Stuttgart",12,4,2,6,14],
+["FC Köln",12,3,4,5,13],
+["Paderborn",12,3,4,5,13],
+["Hoffenheim",12,3,4,5,13],
+["Schalke 04",12,2,1,9,7],
+["Union Berlin",12,2,1,9,7],
+["Borussia Mönchengladbach",12,1,2,9,5]
+],
+scorers: [
+["Patrik Schick","Bayer Leverkusen",13],
+["Niclas Füllkrug","Werder Brema",11],
+["Phillip Tietz","Mainz 05",8],
+["Michael Olise","Bayern Monachium",7],
+["Younes Ebnoutalib","Eintracht Frankfurt",7]
+],
+facts: [
+"Borussia Dortmund prowadzi z 27 punktami.",
+"Bayern Monachium ma 26 punktów.",
+"Patrik Schick jest liderem strzelców z 13 golami."
+]
+},
+
+"Serie A": {
+flag: "🇮🇹",
+country: "Włochy",
+season: "2026/2027",
+clubs: "20 drużyn",
+matches: "38 meczów na klub",
+format: "Każdy klub rozgrywa po dwa spotkania z każdym rywalem. Trzy ostatnie zespoły spadają do Serie B.",
+description: "Serie A to najwyższa liga we Włoszech. Rozgrywki mają bogatą historię, a włoskie kluby słyną z taktycznego podejścia do futbolu.",
+clubsList: "Juventus, Inter, AC Milan, Napoli, Roma, Lazio, Atalanta, Bologna, Fiorentina, Torino i pozostałe zespoły sezonu.",
+table: [
+["Lazio",14,11,3,0,36],
+["Roma",14,10,3,1,33],
+["Inter",14,10,3,1,33],
+["AC Milan",14,10,3,1,33],
+["Como",14,9,2,3,29],
+["Frosinone",14,7,3,4,24],
+["Bologna",14,6,4,4,22],
+["Juventus",14,6,3,5,21],
+["Napoli",14,5,4,5,19],
+["Atalanta",14,5,4,5,19],
+["Genoa",14,5,2,7,17],
+["Cagliari",14,5,1,8,16],
+["Torino",14,4,3,7,15],
+["Venezia",14,4,1,9,13],
+["Monza",14,4,1,9,13],
+["Lecce",14,4,1,9,13],
+["Fiorentina",14,3,3,8,12],
+["Sassuolo",14,2,3,9,9],
+["Udinese",14,2,3,9,9],
+["Parma",14,2,2,10,8]
+],
+scorers: [
+["Lider klasyfikacji","Dane do uzupełnienia","—"],
+["Najlepsi strzelcy","Sprawdź aktualną klasyfikację","—"]
+],
+facts: [
+"Lazio prowadzi w tabeli z 36 punktami.",
+"Roma, Inter i AC Milan mają po 33 punkty.",
+"Juventus znajduje się obecnie na ósmym miejscu."
+]
+},
+
+"Ekstraklasa": {
+flag: "🇵🇱",
+country: "Polska",
+season: "2026/2027",
+clubs: "18 drużyn",
+matches: "34 mecze na klub",
+format: "Każda drużyna gra z pozostałymi dwa razy. Trzy ostatnie zespoły spadają do I ligi.",
+description: "Ekstraklasa to najwyższa klasa rozgrywkowa w Polsce. Rywalizują w niej kluby z całego kraju, a sezon składa się z rundy jesiennej i wiosennej.",
+clubsList: "Legia Warszawa, Lech Poznań, Górnik Zabrze, Jagiellonia Białystok, Raków Częstochowa, Pogoń Szczecin, Wisła Kraków, Widzew Łódź i pozostałe kluby sezonu.",
+table: [
+["Górnik Zabrze",17,11,4,2,37],
+["Lech Poznań",16,11,3,2,36],
+["Legia Warszawa",17,8,7,2,31],
+["Zagłębie Lubin",17,8,5,4,29],
+["Piast Gliwice",17,8,4,5,28],
+["Pogoń Szczecin",16,8,3,5,27],
+["Jagiellonia Białystok",16,9,0,7,27],
+["Wisła Kraków",17,7,5,5,26],
+["GKS Katowice",17,8,1,8,25],
+["Cracovia",17,6,3,8,21],
+["Motor Lublin",17,5,6,6,21],
+["Korona Kielce",17,6,3,8,21],
+["Raków Częstochowa",17,6,0,11,18],
+["Wisła Płock",16,5,3,8,18],
+["Widzew Łódź",17,3,8,6,17],
+["Radomiak Radom",17,4,3,10,15],
+["Śląsk Wrocław",17,3,4,10,13],
+["Wieczysta Kraków",17,3,2,12,11]
+],
+scorers: [
+["Klasyfikacja strzelców","Do sprawdzenia w aktualnych statystykach","—"]
+],
+facts: [
+"Górnik Zabrze prowadzi w tabeli z 37 punktami.",
+"Lech Poznań zajmuje drugie miejsce.",
+"Legia Warszawa znajduje się na trzeciej pozycji."
+]
+},
+
+"Liga Mistrzów": {
+flag: "🏆",
+country: "Europa",
+season: "2026/2027",
+clubs: "36 drużyn",
+matches: "8 meczów w fazie ligowej",
+format: "36 klubów gra w jednej tabeli. Każdy zespół rozgrywa osiem spotkań. Pierwsze osiem drużyn awansuje bezpośrednio do 1/8 finału. Zespoły z miejsc 9–24 grają baraże, a pozostałe odpadają.",
+description: "Liga Mistrzów UEFA to najważniejsze klubowe rozgrywki piłkarskie w Europie. Występują w nich najlepsze zespoły z lig krajowych.",
+clubsList: "Real Madryt, Barcelona, Paris Saint-Germain, Liverpool, Arsenal, Manchester City, Bayern Monachium, Borussia Dortmund, Inter, Juventus i inne zakwalifikowane kluby.",
+table: [
+["Real Madryt",6,6,0,0,18],
+["Barcelona",6,5,0,1,15],
+["Paris Saint-Germain",6,4,2,0,14],
+["Como",6,4,1,1,13],
+["Real Betis",6,4,1,1,13],
+["Borussia Dortmund",6,4,1,1,13],
+["Liverpool",6,4,0,2,12],
+["Sporting CP",6,3,2,1,11],
+["Arsenal",6,3,2,1,11],
+["Aston Villa",6,3,1,2,10],
+["Manchester City",6,3,1,2,10],
+["Galatasaray",6,3,1,2,10],
+["Inter",6,3,0,3,9],
+["Porto",6,3,0,3,9],
+["Club Brugge",6,3,0,3,9],
+["Villarreal",6,3,0,3,9]
+],
+scorers: [
+["Kylian Mbappé","Real Madryt",8],
+["Tasos Douvikas","Como",6],
+["Erling Haaland","Manchester City",6],
+["Luis Suárez","Sporting CP",6],
+["Nicolò Tresoldi","Club Brugge",6]
+],
+facts: [
+"Real Madryt prowadzi z kompletem 18 punktów po sześciu meczach.",
+"Barcelona zajmuje drugie miejsce.",
+"Kylian Mbappé prowadzi w klasyfikacji strzelców z ośmioma golami."
+]
+}
+};
+
+function makeTable(rows) {
+    return `
+    <div class="league-table-wrap">
+      <table class="league-table">
+        <thead>
+          <tr>
+            <th>Miejsce</th>
+            <th>Klub</th>
+            <th>M</th>
+            <th>Z</th>
+            <th>R</th>
+            <th>P</th>
+            <th>Pkt</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r,i) => `
+            <tr>
+              <td>${i+1}</td>
+              <td>${r[0]}</td>
+              <td>${r[1]}</td>
+              <td>${r[2]}</td>
+              <td>${r[3]}</td>
+              <td>${r[4]}</td>
+              <td><strong>${r[5]}</strong></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function makeScorers(rows) {
+    return `<div class="scorer-list">
+      ${rows.map((r,i) => `
+        <div class="scorer">
+          <span>${i+1}. ${r[0]}<br><small>${r[1]}</small></span>
+          <strong>${r[2]} ${typeof r[2] === "number" ? "goli" : ""}</strong>
+        </div>
+      `).join("")}
+    </div>`;
+}
+
+function openLeague(name) {
+    const league = leagueData[name];
+    if (!league) return;
+
+    document.getElementById("main-page").style.display = "none";
+    document.getElementById("league-page").style.display = "block";
+
+    document.getElementById("league-title").textContent =
+        league.flag + " " + name;
+
+    document.getElementById("league-news").innerHTML = `
+      <p class="league-date">
+        Sezon ${league.season} | Dane tabeli: 9–10 grudnia 2026
+      </p>
+
+      <div class="league-highlight">
+        <h3>O rozgrywkach</h3>
+        <p>${league.description}</p>
+      </div>
+
+      <div class="league-section">
+        <h2>📊 Informacje o lidze</h2>
+        <div class="league-info-grid">
+          <div class="league-info-card">
+            <h3>🌍 Kraj / obszar</h3>
+            <p>${league.country}</p>
+          </div>
+          <div class="league-info-card">
+            <h3>👥 Drużyny</h3>
+            <p>${league.clubs}</p>
+          </div>
+          <div class="league-info-card">
+            <h3>⚽ Mecze</h3>
+            <p>${league.matches}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="league-section">
+        <h2>🏆 Tabela rozgrywek</h2>
+        ${makeTable(league.table)}
+      </div>
+
+      <div class="league-section">
+        <h2>🥇 Najlepsi strzelcy</h2>
+        ${makeScorers(league.scorers)}
+      </div>
+
+      <div class="league-section">
+        <h2>📚 Zasady rozgrywek</h2>
+        <div class="league-info-card">
+          <p>${league.format}</p>
+        </div>
+      </div>
+
+      <div class="league-section">
+        <h2>⭐ Znane kluby</h2>
+        <div class="league-info-card">
+          <p>${league.clubsList}</p>
+        </div>
+      </div>
+
+      <div class="league-section">
+        <h2>🔥 Co warto obserwować?</h2>
+        <div class="league-info-card">
+          ${league.facts.map(f => `<p>• ${f}</p>`).join("")}
+        </div>
+      </div>
+
+      <p class="league-date">
+        Uwaga: tabela i statystyki są migawką sezonu, a nie aktualizacją na żywo.
+        Wartości M, Z, R i P oznaczają kolejno mecze, zwycięstwa, remisy i porażki.
+      </p>
+    `;
+
+    window.scrollTo(0,0);
+}
+
+function closeLeague() {
+    document.getElementById("league-page").style.display = "none";
+    document.getElementById("main-page").style.display = "block";
+    window.scrollTo(0,0);
+}
+</script>
